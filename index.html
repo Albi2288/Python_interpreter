@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Interpreter</title>
+  <link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="toolbar">
+    <button id="new" title="Neue Datei">📄 Neu</button>
+    <button id="open" title="Öffnen (Strg+O)">📂 Öffnen</button>
+    <button id="save" title="Speichern (Strg+S)">💾 Speichern</button>
+    <span class="sep"></span>
+    <button id="run" title="Ausführen (F5)">▶️ Ausführen</button>
+    <button id="debug" title="Schritt für Schritt (Strg+F5)">🐞 Debuggen</button>
+    <button id="over" title="Über (F6)" disabled>↷ Über</button>
+    <button id="into" title="Hinein (F7)" disabled>↳ Hinein</button>
+    <button id="out" title="Heraus" disabled>↰ Heraus</button>
+    <button id="resume" title="Weiter (F8)" disabled>⏩ Weiter</button>
+    <button id="stop" title="Stop / Neustart (Strg+F2)">⛔ Stop</button>
+    <span class="sep"></span>
+    <button id="upload" title="Bild (.gif) oder Datei für dein Programm hinzufügen">📎 Datei hinzufügen</button>
+    <select id="examples" aria-label="Beispiele">
+      <option value="">Beispiele…</option>
+    </select>
+    <input id="filepick" type="file" accept=".py,.txt" hidden>
+    <input id="datapick" type="file" hidden>
+  </header>
+
+  <main>
+    <section id="left">
+      <div class="panel" id="editorpanel">
+        <div class="title"><span id="filename">unbenannt.py</span></div>
+        <textarea id="code" spellcheck="false"></textarea>
+      </div>
+      <div class="splitter horizontal" id="split-shell"></div>
+      <div class="panel" id="shellpanel">
+        <div class="title"><span>Shell</span><button class="small" id="clear">leeren</button></div>
+        <div id="shell"><span id="output"></span><span id="prompt">&gt;&gt;&gt; </span><textarea id="shellinput" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Shell-Eingabe"></textarea></div>
+      </div>
+    </section>
+    <div class="splitter vertical" id="split-side"></div>
+    <aside id="right">
+      <div class="panel" id="turtlepanel" hidden>
+        <div class="title"><span id="turtletitle">Python Turtle Graphics</span><button class="small" id="closeturtle">✕</button></div>
+        <div id="stage"><canvas id="canvas" tabindex="0"></canvas></div>
+      </div>
+      <div class="panel" id="varpanel">
+        <div class="title"><span>Variablen</span></div>
+        <div id="stack"></div>
+        <div id="vars"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer><span id="status">Python wird geladen …</span><span id="version"></span></footer>
+
+  <dialog id="dialog">
+    <form method="dialog">
+      <h2 id="dialogtitle"></h2>
+      <p id="dialogtext"></p>
+      <input id="dialoginput" autocomplete="off">
+      <menu>
+        <button value="cancel" id="dialogcancel">Abbrechen</button>
+        <button value="ok" id="dialogok">OK</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <script src="vendor/codemirror/codemirror.js"></script>
+  <script src="vendor/codemirror/python.js"></script>
+  <script src="vendor/codemirror/matchbrackets.js"></script>
+  <script src="vendor/codemirror/closebrackets.js"></script>
+  <script src="vendor/codemirror/comment.js"></script>
+  <script src="turtle-view.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
