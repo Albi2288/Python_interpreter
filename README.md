@@ -1,5 +1,7 @@
 # Python Interpreter
 
+**Website:** https://albi2288.github.io/Python_interpreter/
+
 Eine Python-Lernumgebung im Stil von Thonny, die komplett im Browser läuft.
 
 - echtes Python (CPython über [Pyodide](https://pyodide.org)), nichts zu installieren
@@ -24,6 +26,8 @@ Eine Python-Lernumgebung im Stil von Thonny, die komplett im Browser läuft.
     python -m http.server
 
 Danach `http://localhost:8000` öffnen.
+
+Die Website wird aus dem Branch `gh-pages` veröffentlicht. Nach Änderungen: `git push origin main main:gh-pages`
 
 ## Grenzen
 
